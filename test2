@@ -1,0 +1,19 @@
+#include <iostream>
+#include <cstring>
+
+void getName() {
+    char name[10];
+
+    std::cout << "Enter your name: ";
+    
+    // ❌ Vulnerable: gets() or unsafe input into a fixed-size buffer
+    std::cin >> name;  // allows writing more than 10 bytes
+
+    std::cout << "Hello, " << name << "!\n";
+}
+
+int main() {
+    getName();
+    return 0;
+}
+
