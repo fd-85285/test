@@ -1,0 +1,26 @@
+#include <iostream>
+#include <fstream>
+#include <cstring>
+#include <cstdlib>
+
+void insecureFunction() {
+    char buffer[16];
+    char filename[32];
+
+    // 1️⃣ BUFFER OVERFLOW (no size check)
+    std::cout << "Enter some text: ";
+    std::cin >> buffer;  // Unsafe: can overflow `buffer`
+
+    // 2️⃣ COMMAND INJECTION (user input passed to system())
+    std::cout << "Enter a command to run: ";
+    std::cin >> filename;
+    std::string cmd = "ls " + std::string(filename);  
+    system(cmd.c_str());  // Extremely unsafe
+
+    // 3️⃣ INSECURE FILE PERMISSIONS (creating world-writable file)
+    std::ofstream out("output.txt");  // No permission control
+    out << buffer;
+    out.close();
+
+    // 4️⃣ USE OF UNINITIALIZED MEMORY
+    int
